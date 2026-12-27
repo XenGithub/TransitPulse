@@ -1,0 +1,2 @@
+# Raw GTFS archives live here but are NOT committed (see .gitignore / AGENTS.md).
+# This .gitkeep keeps the empty folder present after a fresh clone.

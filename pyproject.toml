@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "transitpulse"
+version = "0.0.0"
+description = "Explainable Transjakarta journey planner and stop/route explorer (student portfolio project)."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+
+# Core runtime dependencies. Bounded compatible ranges: a lower bound keeps a
+# known-good baseline, and an upper bound on the next major version avoids
+# untested breaking changes. See AGENTS.md "Approved initial stack".
+dependencies = [
+    "pandas>=2.2,<3.0",
+    "streamlit>=1.40,<2.0",
+    "folium>=0.17,<1.0",
+    "streamlit-folium>=0.22,<1.0",
+]
+
+[project.optional-dependencies]
+# Development-only tools, installed via: pip install -e ".[dev]"
+dev = [
+    "pytest>=8.0,<9.0",
+    "ruff>=0.6,<1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+# Target the project's supported Python version so Ruff checks against 3.12.
+target-version = "py312"
+line-length = 100
+src = ["src", "tests", "app"]
+
+[tool.ruff.lint]
+# A small, explainable starter rule set:
+#   E, W = pycodestyle (PEP 8 style)   F = pyflakes (real errors)
+#   I    = import sorting              UP = pyupgrade (modern syntax)
+select = ["E", "W", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

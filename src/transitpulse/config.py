@@ -46,3 +46,9 @@ PROVISIONAL_MIN_CALENDAR_DATE = "20150101"
 
 # Default location of the Markdown quality report (ignored by Git).
 QUALITY_REPORT_PATH = PROCESSED_DATA_DIR / "quality_report.md"
+
+# --- SQLite database (T07) -------------------------------------------------
+# Built by `python -m transitpulse.ingest.build`. Ignored by Git. The build
+# writes a temporary file next to it first and replaces this file only after
+# every check passes.
+DATABASE_PATH = PROCESSED_DATA_DIR / "transitpulse.sqlite"

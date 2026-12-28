@@ -1,0 +1,5 @@
+stop_id,stop_code,stop_name,stop_lat,stop_lon,location_type,parent_station,wheelchair_boarding,platform_code
+ST01,,Station One,-6.2000,106.8000,1,,,
+007,A1,Stop Seven,-6.2001,106.8001,0,ST01,1,P1
+008,,Stop Eight,-6.2100,106.8100,0,,,
+009,,Stop Nine,-6.2200,106.8200,,,,

@@ -26,6 +26,7 @@ from transitpulse.ingest import build, load
 MINI = Path(__file__).parent / "fixtures" / "mini_gtfs"
 CATEGORIES = MINI / "service_categories.csv"
 SOURCE_URL = "https://example.com/gtfs"
+DERIVED_TABLES = ("walk_links", "route_patterns", "pattern_stops", "pattern_trips")
 
 # Hand-counted data rows (header excluded) in each fixture file.
 EXPECTED_COUNTS = {
@@ -140,7 +141,8 @@ def test_schema_matches_data_dictionary(built: Path) -> None:
             row[0]
             for row in connection.execute("SELECT name FROM sqlite_master WHERE type='table'")
         }
-        assert tables == set(DICTIONARY_COLUMNS)
+        # Derived T08 tables are checked in tests/test_walk_links.py.
+        assert tables - set(DERIVED_TABLES) == set(DICTIONARY_COLUMNS)
         for table, columns in DICTIONARY_COLUMNS.items():
             assert db.table_columns(connection, table) == columns
     finally:

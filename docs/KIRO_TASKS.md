@@ -47,10 +47,11 @@ Follow `AGENTS.md` and `docs/DEVELOPMENT_ROADMAP.md`. One task per branch. For e
 
 ## T08 — Geographic utilities and walking links
 - **Read:** `docs/ALGORITHM_DESIGN.md` sections 6 and 4; `docs/DATA_DICTIONARY.md`.
-- **Files:** `src/transitpulse/geo.py`, `src/transitpulse/ingest/walk_links.py`, `tests/test_geo.py`.
+- **Files:** `src/transitpulse/geo.py`, `src/transitpulse/ingest/walk_links.py`, `src/transitpulse/ingest/patterns.py`, `tests/test_geo.py`, `tests/test_walk_links.py`, `tests/test_patterns.py`; owner-approved edits to `src/transitpulse/{db,config}.py`, `src/transitpulse/ingest/build.py`, `docs/DATA_DICTIONARY.md`.
 - **Dependencies:** T07.
+- **Scope note (owner decision, 2026-12-28):** `route_patterns` and `pattern_stops` had no owning task, so they are built in T08, together with `pattern_trips` (trip-to-pattern link). Trips are grouped by route, direction, and ordered stop list only; running times are not assumed equal and stay in `stop_times`.
 - **Do not:** label straight-line estimates as actual pedestrian paths or bypass forbidden transfers.
-- **Acceptance:** hand-checked Haversine tests, radius boundary tests, no self-links, explicit transfer rules take precedence.
+- **Acceptance:** hand-checked Haversine tests, radius boundary tests, no self-links, explicit transfer rules take precedence and apply per direction; every trip with stop times belongs to exactly one pattern.
 
 ## T09 — Time-dependent routing
 - **Read:** `docs/ALGORITHM_DESIGN.md`, `docs/PRD.md`, transfer/frequency/service-day fields in `docs/DATA_DICTIONARY.md`.

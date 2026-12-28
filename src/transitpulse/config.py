@@ -52,3 +52,8 @@ QUALITY_REPORT_PATH = PROCESSED_DATA_DIR / "quality_report.md"
 # writes a temporary file next to it first and replaces this file only after
 # every check passes.
 DATABASE_PATH = PROCESSED_DATA_DIR / "transitpulse.sqlite"
+
+# --- Walk links (T08) --------------------------------------------------------
+# HYPOTHESIS from docs/ALGORITHM_DESIGN.md section 6, not a measured value.
+# Two boarding stops at most this far apart (straight line) get a walk link.
+TRANSFER_RADIUS_M = 300

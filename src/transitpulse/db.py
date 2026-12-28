@@ -141,6 +141,40 @@ CREATE TABLE shapes (
 );
 """
 
+#: Derived tables (T08). Built from the source tables above, inside the same
+#: build transaction, so they always describe the same feed version.
+DERIVED_SCHEMA_SQL = f"""
+CREATE TABLE walk_links (
+    from_stop_id           TEXT NOT NULL REFERENCES stops (stop_id) {_FK},
+    to_stop_id             TEXT NOT NULL REFERENCES stops (stop_id) {_FK},
+    distance_m             REAL NOT NULL CHECK (distance_m >= 0),
+    distance_method        TEXT NOT NULL CHECK (distance_method = 'straight_line_estimate'),
+    source_transfer_row_id INTEGER REFERENCES transfers (transfer_row_id) {_FK},
+    PRIMARY KEY (from_stop_id, to_stop_id),
+    CHECK (from_stop_id <> to_stop_id)
+);
+
+CREATE TABLE route_patterns (
+    pattern_id             TEXT PRIMARY KEY,
+    route_id               TEXT NOT NULL REFERENCES routes (route_id) {_FK},
+    direction_id           INTEGER,
+    representative_trip_id TEXT NOT NULL REFERENCES trips (trip_id) {_FK},
+    stop_count             INTEGER NOT NULL CHECK (stop_count > 0)
+);
+
+CREATE TABLE pattern_stops (
+    pattern_id TEXT NOT NULL REFERENCES route_patterns (pattern_id) {_FK},
+    position   INTEGER NOT NULL CHECK (position >= 1),
+    stop_id    TEXT NOT NULL REFERENCES stops (stop_id) {_FK},
+    PRIMARY KEY (pattern_id, position)
+);
+
+CREATE TABLE pattern_trips (
+    pattern_id TEXT NOT NULL REFERENCES route_patterns (pattern_id) {_FK},
+    trip_id    TEXT PRIMARY KEY REFERENCES trips (trip_id) {_FK}
+);
+"""
+
 
 def connect(path: str | Path) -> sqlite3.Connection:
     """Open a SQLite database with foreign-key enforcement switched on."""
@@ -150,8 +184,9 @@ def connect(path: str | Path) -> sqlite3.Connection:
 
 
 def create_schema(connection: sqlite3.Connection) -> None:
-    """Create every T07 table in an empty database."""
+    """Create every source (T07) and derived (T08) table in an empty database."""
     connection.executescript(SCHEMA_SQL)
+    connection.executescript(DERIVED_SCHEMA_SQL)
 
 
 def table_columns(connection: sqlite3.Connection, table: str) -> list[str]:

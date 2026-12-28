@@ -90,11 +90,18 @@ Store `shape_id`, `shape_pt_lat`, `shape_pt_lon`, and `shape_pt_sequence`; retai
 ### `route_patterns`
 A `pattern_id` groups trips only when their ordered stop sequence is the same for the relevant route/direction. Store route ID, direction, and a representative trip only as convenient references. Do not assume all trips in a pattern have identical running times.
 
+Columns (T08): `pattern_id` (text, `{route_id}:{direction}:{n}`; direction is `0`, `1`, or `na` when `direction_id` is empty; `n` starts at 1 in order of each pattern's smallest `trip_id`), `route_id`, `direction_id` (nullable; an empty direction is its own group), `representative_trip_id` (smallest `trip_id` in the pattern), `stop_count`.
+
 ### `pattern_stops`
-Store `(pattern_id, position)` and `stop_id`. Keep trip-specific arrival/departure values in `stop_times`; do not move variable travel times into a pattern-level field unless EDA proves they are invariant.
+Store `(pattern_id, position)` and `stop_id`. Keep trip-specific arrival/departure values in `stop_times`; do not move variable travel times into a pattern-level field unless EDA proves they are invariant. `position` starts at 1 and follows `stop_sequence` order.
+
+### `pattern_trips`
+Added in T08 (owner decision). Store `pattern_id` and `trip_id`; `trip_id` is the primary key, so each trip belongs to at most one pattern. A trip with no `stop_times` rows has no pattern.
 
 ### `walk_links`
 Store `from_stop_id`, `to_stop_id`, `distance_m`, `distance_method`, and optional `source_transfer_row_id`. A derived proximity link must be labelled `straight_line_estimate`; it is not a verified pedestrian path. Explicit GTFS transfer records take precedence and can forbid or constrain a connection.
+
+T08 rules: links are directional and never self-links. Only boarding stops (`location_type` 0 or empty) are linked. `distance_m` is the raw straight-line distance in metres, with no detour factor; walking-time assumptions are applied by routing (T09). A stop-to-stop `transfers` row with no route or trip fields applies to its own direction only: type 3 removes that link, and type 0/1/2 (empty = 0) keeps or adds it with `source_transfer_row_id`. Station-level rows (owner decision, option A): an endpoint that is a station (`location_type` 1) stands for its boarding child stops (`parent_station` = that station). The row becomes child-to-child links in the row's direction only, with `source_transfer_row_id` set; type 3 removes those links instead. Pairs of the same stop are skipped, so there are no self-links. A stop-to-stop row is more specific and wins over a station row for the same direction; two rows of the same level for one direction stop the build. Rows that reference another non-boarding location, or a station with no boarding child, are counted and not linked; a type 3 row of that kind stops the build.
 
 ## 4. Fare reference data
 ### `fare_rules`

@@ -31,3 +31,18 @@ DATA_DIR = PROJECT_ROOT / "data"
 RAW_DATA_DIR = DATA_DIR / "raw"
 PROCESSED_DATA_DIR = DATA_DIR / "processed"
 REFERENCE_DATA_DIR = DATA_DIR / "reference"
+
+# --- GTFS validation (T06) -----------------------------------------------
+# PROVISIONAL coordinate box for Jakarta and its surroundings, chosen by the
+# owner during T05. It is not an official service area. A stop or shape point
+# outside the box is reported as a *warning* for review, never removed.
+PROVISIONAL_LAT_RANGE: tuple[float, float] = (-7.0, -5.8)
+PROVISIONAL_LON_RANGE: tuple[float, float] = (106.3, 107.3)
+
+# PROVISIONAL plausibility threshold (YYYYMMDD) for calendar dates, chosen by
+# the owner in T06 after T05 found a calendar start_date of 20040115. It is not
+# a GTFS rule. Earlier dates are reported as a *warning*, never changed.
+PROVISIONAL_MIN_CALENDAR_DATE = "20150101"
+
+# Default location of the Markdown quality report (ignored by Git).
+QUALITY_REPORT_PATH = PROCESSED_DATA_DIR / "quality_report.md"

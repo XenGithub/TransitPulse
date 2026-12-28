@@ -1,0 +1,6 @@
+stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station
+ST,Test Station,-6.2000,106.8000,1,
+S1,Stop One,-6.2001,106.8001,0,ST
+S2,Stop Two,-6.2100,106.8100,0,
+S3,Stop Three,-6.2200,106.8200,,
+S2,Stop Two Again,-6.2100,106.8100,0,

@@ -1,0 +1,7 @@
+stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station
+ST,Test Station,95.0,106.8000,1,
+S1,Stop One,-6.2001,106.8001,0,ST
+S2,Stop Two,,106.8100,0,
+S3,Stop Three,-6.2200,abc,,
+S4,Stop Four,nan,106.8000,0,
+EN,Generic Node,,,3,ST

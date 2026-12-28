@@ -17,7 +17,7 @@
 | Description | Section H describes Transjakarta service data in standardised GTFS format | Official statement checked |
 | License statement | “GTFS Static Transjakarta © 2026 oleh PT Transportasi Jakarta dilisensikan di bawah CC BY 4.0.” (confirmed verbatim in section H, accessed 2026-12-28) | Official statement checked |
 | Download action | Section H "Unduh" link on the PPID page above (accessed 2026-12-28) | Official statement checked |
-| Direct archive URL | Must be copied from the official "Unduh" action during T04; do not assume an endpoint from a third-party project | Unverified |
+| Direct archive URL | https://ppid.transjakarta.co.id/informasi/berkala/gtfs — copied by the owner from the official section H "Unduh" link on the PPID page (accessed 2026-12-28); not taken from a third-party project. On 2026-12-28 this URL returned a valid ZIP archive of 2,499,759 bytes with SHA-256 `6f0c4f9161f3e930efe72d0cefc205dcbcb5fd74d9b8f013a3343d23131fc297`; the archive contents are not yet inspected (that happens in T05/T06). | Official statement checked |
 | Feed contents, counts, coverage, update frequency | To be measured after download | Unverified |
 | Missing values and data quality | To be measured in T05/T06 | Unverified |
 

@@ -11,6 +11,18 @@ from pathlib import Path
 # timezone; TransitPulse operates in Jakarta local time (see AGENTS.md).
 APP_TIMEZONE = "Asia/Jakarta"
 
+# --- Official GTFS source ------------------------------------------------
+# Official PPID information page that publishes the Transjakarta GTFS Static
+# feed (see docs/DATA_SOURCES.md section 2). The direct archive URL must be
+# copied from the official "Unduh" action in section H of this page, not
+# assumed from any third-party project.
+GTFS_SOURCE_PAGE = "https://ppid.transjakarta.co.id/informasi/berkala"
+
+# Direct archive URL for the GTFS Static ZIP. Copied by the owner from the
+# href of the official section H "Unduh" link on GTFS_SOURCE_PAGE on
+# 2026-12-28; not taken from any third-party project.
+GTFS_ARCHIVE_URL: str | None = "https://ppid.transjakarta.co.id/informasi/berkala/gtfs"
+
 # --- Project paths -------------------------------------------------------
 # PROJECT_ROOT points at the repository root (three parents up from this file:
 # config.py -> transitpulse -> src -> <root>).

@@ -1,6 +1,6 @@
 # Data Sources and Data Governance
 
-**Last reviewed:** 2026-12-27  
+**Last reviewed:** 2026-12-28 (T02 license/fare verification pass)  
 **Important:** No GTFS archive has yet been downloaded or inspected by this project. A publisher's statement, a third-party catalogue entry, and a locally validated dataset are different evidence levels.
 
 ## 1. Status definitions
@@ -15,8 +15,9 @@
 | Publisher | PT Transportasi Jakarta | Official statement checked |
 | Official information/download page | https://ppid.transjakarta.co.id/informasi/berkala | Official page checked |
 | Description | Section H describes Transjakarta service data in standardised GTFS format | Official statement checked |
-| License statement | “GTFS Static Transjakarta © 2026 oleh PT Transportasi Jakarta dilisensikan di bawah CC BY 4.0.” | Official statement checked |
-| Direct archive URL | Must be copied from the official download action during T04; do not assume an endpoint from a third-party project | Unverified |
+| License statement | “GTFS Static Transjakarta © 2026 oleh PT Transportasi Jakarta dilisensikan di bawah CC BY 4.0.” (confirmed verbatim in section H, accessed 2026-12-28) | Official statement checked |
+| Download action | Section H "Unduh" link on the PPID page above (accessed 2026-12-28) | Official statement checked |
+| Direct archive URL | Must be copied from the official "Unduh" action during T04; do not assume an endpoint from a third-party project | Unverified |
 | Feed contents, counts, coverage, update frequency | To be measured after download | Unverified |
 | Missing values and data quality | To be measured in T05/T06 | Unverified |
 
@@ -33,14 +34,63 @@ The official Jakarta Dishub announcement dated 26 December 2026 states the follo
 Official announcement:  
 https://dishub.jakarta.go.id/dekat-bersahabat-jauh-lebih-hemat-tarif-integrasi-transum-jakarta-rp250-per-kilometer-maksimal-rp10-000/
 
-**Scope warning:** the MVP does not include MRT/LRT journeys, so it must not apply the integrated cross-mode formula to Transjakarta-only journeys. Do not implement the fare table as legally final until T02 checks the applicable official regulation and resolves edge cases, including time-window start/end, service combinations, and Transjabodetabek classification. The press announcement is official information but is not a substitute for reading the complete legal text.
+**Scope warning:** the MVP does not include MRT/LRT journeys, so it must not apply the integrated cross-mode formula to Transjakarta-only journeys. Do not implement the fare table as legally final while the applicable official regulation remains unread. Legal fare verification is an **open follow-up**: recheck it before T10 (fare engine) and again before T14 (release), reading the complete legal text and resolving edge cases including time-window start/end, service combinations, and Transjabodetabek classification. The press announcement is official information but is not a substitute for the complete legal text.
+
+### 3.1 T02 fare verification result (2026-12-28)
+
+**Status: NOT legally verified. `verified=0` for every row in
+`data/reference/fare_rules.csv`.**
+
+- Attempted to open Pergub DKI Jakarta No. 31/2026 on the official legal
+  database (JDIH): tried
+  <https://jdih.jakarta.go.id/dokumen/detail/peraturan-gubernur-nomor-31-tahun-2026>
+  and searched <https://jdih.jakarta.go.id/> on 2026-12-28. The detail URL
+  returned only the JDIH homepage template, not a document; the site search
+  returned 0 matches. **The regulation could not be opened or confirmed to
+  exist from here.** No article number is cited, so no fare is marked verified.
+- The only fare evidence actually opened is the Dishub DKI press announcement
+  (reported, not regulation text):
+  <https://dishub.jakarta.go.id/dekat-bersahabat-jauh-lebih-hemat-tarif-integrasi-transum-jakarta-rp250-per-kilometer-maksimal-rp10-000/>
+- Mapping into `data/reference/fare_rules.csv` (all `verified=0`, provisional):
+  - `mikrotrans` = Rp2,000, 180-minute window.
+  - `transjakarta` = Rp5,000, 180-minute window (BRT / Non-BRT / Mikrotrans
+    combination per the announcement).
+  - `transjabodetabek` = Rp10,000, 180-minute window.
+- **Reported-only details kept out of the CSV** (unverified against legal text):
+  - The announcement excludes **Transbandara** from the Rp10,000
+    Transjabodetabek figure.
+  - A **Rp1 special fare on 1 January 2027 only**; broader implementation
+    experienced from 2 January 2027 (used as provisional `valid_from`).
+  - **Service order and transfer rules** (e.g. Transjakarta-then-Mikrotrans
+    ordering, Mikrotrans-to-Mikrotrans transfers, exact 3-hour window
+    start/end) are **not confirmed**; the announcement does not settle them.
+- Until the regulation text is opened and an article cited, the app must label
+  fares "announced fare; legal rule verification pending" or show fare unknown.
 
 ## 4. OpenStreetMap
-- Project website: https://www.openstreetmap.org/
-- Copyright and attribution: https://www.openstreetmap.org/copyright
-- Tile usage policy: https://operations.osmfoundation.org/policies/tiles/
 
-OpenStreetMap data is distributed under the Open Database License (ODbL). Map tiles have a separate usage policy; do not assume that public tile servers offer unlimited production use. Display attribution and use a compliant tile provider. The completeness of Jakarta pedestrian paths has not been measured by this project.
+**T02 verification (both pages opened 2026-12-28):**
+
+- Project website: https://www.openstreetmap.org/
+- Copyright and attribution: https://www.openstreetmap.org/copyright (accessed 2026-12-28)
+- Tile usage policy: https://operations.osmfoundation.org/policies/tiles/ (accessed 2026-12-28)
+
+Confirmed from the copyright page: OpenStreetMap data is open data licensed
+under the **Open Database License (ODbL)** by the OpenStreetMap Foundation.
+Required credit: show "© OpenStreetMap contributors" and make clear the data is
+available under ODbL (link to the copyright page); adapted data must be shared
+under the same license.
+
+Confirmed from the tile usage policy (if `tile.openstreetmap.org` is used):
+use `https://tile.openstreetmap.org/{z}/{x}/{y}.png`; show visible attribution;
+send an identifying `User-Agent` (and a `Referer` from web pages); cache per
+HTTP headers or at least 7 days; **no bulk download, prefetch, or offline tile
+archives**. There is no SLA and access may be withdrawn without notice. For
+offline or heavy use, self-host or use a provider that permits it.
+
+Map tiles have a separate usage policy; do not assume that public tile servers
+offer unlimited production use. The completeness of Jakarta pedestrian paths has
+not been measured by this project.
 
 ## 5. Deferred or secondary sources
 | Source | Potential use | Current decision |

@@ -115,7 +115,18 @@ The official Dishub announcement dated 26 December 2026 describes:
 
 Official announcement: https://dishub.jakarta.go.id/dekat-bersahabat-jauh-lebih-hemat-tarif-integrasi-transum-jakarta-rp250-per-kilometer-maksimal-rp10-000/
 
-Do not assume every exact fare rule is settled by the announcement. T02 must read the applicable official legal text and document unresolved edge cases. Until that is done, store the policy as provisional and show a clear “announced fare; legal rule verification pending” label, or show fare as unknown if the case cannot be mapped safely.
+Do not assume every exact fare rule is settled by the announcement. Legal fare verification is an open follow-up: recheck it before T10 (fare engine) and again before T14 (release), reading the applicable official legal text and documenting unresolved edge cases. Until that is done, store the policy as provisional and show a clear “announced fare; legal rule verification pending” label, or show fare as unknown if the case cannot be mapped safely.
+
+**T02 status (2026-12-28):** fare values live in `data/reference/fare_rules.csv`
+with categories `mikrotrans` (Rp2,000), `transjakarta` (Rp5,000), and
+`transjabodetabek` (Rp10,000), each with a 180-minute window. Every row has
+`verified=0`. Pergub DKI Jakarta No. 31/2026 could not be opened or confirmed on
+the JDIH site on 2026-12-28, so no article is cited and nothing is legally
+verified. The only source opened is the Dishub press announcement (reported,
+not regulation text). Transbandara exclusion, the 1 January 2027 Rp1 special
+fare, and service-order/transfer rules remain unconfirmed; see
+`docs/DATA_SOURCES.md` section 3.1. The fare engine (T10) must not treat any
+row as legally final while `verified=0`.
 
 Do not infer route category from a route ID/name. If any leg is `unknown`, fare is unknown. Do not apply the integrated MRT/LRT formula to a Transjakarta-only route.
 

@@ -18,8 +18,44 @@
 | License statement | “GTFS Static Transjakarta © 2026 oleh PT Transportasi Jakarta dilisensikan di bawah CC BY 4.0.” (confirmed verbatim in section H, accessed 2026-12-28) | Official statement checked |
 | Download action | Section H "Unduh" link on the PPID page above (accessed 2026-12-28) | Official statement checked |
 | Direct archive URL | https://ppid.transjakarta.co.id/informasi/berkala/gtfs — copied by the owner from the official section H "Unduh" link on the PPID page (accessed 2026-12-28); not taken from a third-party project. On 2026-12-28 this URL returned a valid ZIP archive of 2,499,759 bytes with SHA-256 `6f0c4f9161f3e930efe72d0cefc205dcbcb5fd74d9b8f013a3343d23131fc297`; the archive contents are not yet inspected (that happens in T05/T06). | Official statement checked |
-| Feed contents, counts, coverage, update frequency | To be measured after download | Unverified |
-| Missing values and data quality | To be measured in T05/T06 | Unverified |
+| Feed contents, counts, coverage | Measured locally in T05 (see section 2.1) | Locally inspected (T05) |
+| Update frequency | Not stated in the feed (no `feed_info.txt`) | Still unknown |
+| Missing values and data quality | First look in T05; full validation is T06 | Locally inspected (T05) |
+
+### 2.1 T05 first-look inspection result (2026-12-28)
+
+Measured locally from
+`data/raw/transjakarta_gtfs_20261228T123433_413330+0700.zip`
+(SHA-256 `6f0c4f9161f3e930efe72d0cefc205dcbcb5fd74d9b8f013a3343d23131fc297`)
+by running `notebooks/01_first_look.ipynb` from a clean kernel. These are
+**scheduled** data facts, not live information. Full validation is T06.
+
+**Archive.** 13 `.txt` files: agency, calendar, fare_attributes, fare_rules,
+frequencies, routes, shapes, stop_times, stops, ticketing_deep_links,
+ticketing_identifiers, transfers, trips. No `calendar_dates.txt` and no
+`feed_info.txt`.
+
+**Counts.** routes = 241, trips = 694, stops = 8,149, stop_times = 25,715.
+
+Each previously reported claim, checked against the local feed:
+
+| Reported claim | T05 local finding | Mark |
+| --- | --- | --- |
+| `frequencies.txt` is optional | Present. 694 of 694 trips and 241 of 241 routes have frequency rows; 0 trips and 0 routes have none. `exact_times`: 746 rows `0`, 1 row `1`. `headway_secs` min 180 s, max 8400 s. | Confirmed |
+| `stop_times.txt` may contain times > 24:00:00 | `departure_time` from `00:00:10` to `23:45:41`; no hour ≥ 24 (`over_24h_count = 0`). The GTFS rule still applies; code must keep such times. | Confirmed as a rule; not observed in this feed |
+| `transfers.txt` is optional; rules must be respected | Present: 14 rows, all `transfer_type = 0`. No forbidden (`3`) transfers. `min_transfer_time` empty on all rows. | Confirmed |
+| `exact_times` separates frequency-based from compressed schedules | Field present; values `{0: 746, 1: 1}`. | Confirmed |
+| Date coverage from `calendar` and `calendar_dates` | `calendar.txt` has 7 service_ids. `calendar_dates.txt` is absent, so no exception dates exist in this feed. | Corrected: only `calendar.txt` exists; holiday exceptions are still unknown |
+| Station structure (`parent_station`) | 603 of 8,149 stops have `parent_station`. `location_type`: 7,805 `0`, 274 `1`, 70 blank. | Confirmed (partial coverage) |
+| Route geometry (`shapes.txt`) | Present; 694 of 694 trips have a `shape_id`. | Confirmed |
+| Route/service categories | `route_type = 3` for all 241 routes. `route_desc` filled for 241 of 241. Mapped to `docs/DATA_DICTIONARY.md` values: mikrotrans 98, transjakarta 95, transjabodetabek 18, unknown 30. 64 rows flagged as an assumption (`Angkutan Umum Integrasi` → `transjakarta`). Saved in `data/reference/service_categories.csv`. | Confirmed; one mapping assumption recorded |
+| Coordinate plausibility | lat −6.60193..−6.03990, lon 106.61473..107.17046; 0 unparseable. With the provisional owner box (lat −7.0..−5.8, lon 106.3..107.3), 0 stops fall outside. | Confirmed for this box; box is provisional, final bounds set in T06 |
+
+**Anomaly (not fixed).** `calendar.start_date` minimum is `20040115`
+(year 2004); `end_date` maximum is `20271231`. The 2004 date looks implausible.
+T06 must flag it. `feed_info.txt` is absent, so the feed version/date is still
+unknown. The meaning of the `ticketing_*` files and columns is out of T05 scope
+and still unknown.
 
 **Reuse conditions:** CC BY 4.0 requires appropriate attribution, a link to the license, and an indication of changes. Check the publisher's current page again when the feed is downloaded. Keep a copy or record of the attribution text and access date.
 

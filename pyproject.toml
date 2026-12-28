@@ -24,6 +24,9 @@ dependencies = [
 dev = [
     "pytest>=8.0,<9.0",
     "ruff>=0.6,<1.0",
+    # Needed to run the T05 first-look EDA notebook (notebooks/01_first_look.ipynb)
+    # from a clean kernel. Dev-only; not a runtime dependency of the app.
+    "jupyterlab>=4.0,<5.0",
 ]
 
 [tool.setuptools.packages.find]

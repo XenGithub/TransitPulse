@@ -53,7 +53,26 @@ QUALITY_REPORT_PATH = PROCESSED_DATA_DIR / "quality_report.md"
 # every check passes.
 DATABASE_PATH = PROCESSED_DATA_DIR / "transitpulse.sqlite"
 
+# Environment variable that overrides DATABASE_PATH for the Streamlit app
+# (T12). Tests point it at a small hand-made database.
+DATABASE_ENV_VAR = "TRANSITPULSE_DB"
+
 # --- Walk links (T08) --------------------------------------------------------
 # HYPOTHESIS from docs/ALGORITHM_DESIGN.md section 6, not a measured value.
 # Two boarding stops at most this far apart (straight line) get a walk link.
 TRANSFER_RADIUS_M = 300
+
+# --- Explorer (T12) ------------------------------------------------------------
+# Nearby-stop radius for the Explorer, chosen by the owner in T12. It is a
+# straight-line distance, not a walking route. The slider maximum matches the
+# 800 m access/egress radius in docs/ALGORITHM_DESIGN.md section 6.
+NEARBY_RADIUS_M = 500
+NEARBY_RADIUS_MIN_M = 100
+NEARBY_RADIUS_MAX_M = 800
+
+# At most this many stop-search results are listed.
+SEARCH_RESULT_LIMIT = 20
+
+# At most this many nearby stops are drawn on the map; the text list says how
+# many were found in total.
+MAP_MAX_STOPS = 50
